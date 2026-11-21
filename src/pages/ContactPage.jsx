@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, MessageCircle, Send, ShieldCheck, CheckCircle2, PhoneCall } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Send, ShieldCheck, CheckCircle2, PhoneCall, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
+import { submitToWeb3Forms } from '../services/web3forms';
 import siteContent from '../data/siteContent.json';
 import './ContactPage.css';
 
@@ -11,17 +12,49 @@ export default function ContactPage() {
     email: '',
     subject: '',
     message: '',
+    botcheck: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!contactForm.name || !contactForm.email || !contactForm.message) {
       showToast('Please fill out all required fields.', 'error');
       return;
     }
-    setSent(true);
-    showToast('Your message has been sent. We will get back to you shortly.');
+
+    // Spam honeypot
+    if (contactForm.botcheck) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await submitToWeb3Forms(
+        {
+          name: contactForm.name,
+          email: contactForm.email,
+          subject: contactForm.subject || `Enquiry from ${contactForm.name}`,
+          message: contactForm.message,
+          from_page: 'Contact Page',
+        },
+        {
+          subject: `Roksh Website Enquiry: ${contactForm.subject || contactForm.name}`,
+        }
+      );
+
+      if (response.success) {
+        setSent(true);
+        showToast('Your message has been sent successfully. We will get back to you shortly.', 'success');
+      } else {
+        showToast(response.message || 'Failed to send your message. Please try again.', 'error');
+      }
+    } catch (err) {
+      showToast('A network error occurred. Please try again later.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -162,7 +195,7 @@ export default function ContactPage() {
                   <p>Thank you, {contactForm.name}. Your enquiry has been routed to our team.</p>
                   <button
                     type="button"
-                    onClick={() => { setSent(false); setContactForm({ name: '', email: '', subject: '', message: '' }); }}
+                    onClick={() => { setSent(false); setContactForm({ name: '', email: '', subject: '', message: '', botcheck: '' }); }}
                     className="btn btn-secondary btn-sm mt-4"
                   >
                     Send Another Message
@@ -170,6 +203,15 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="general-form">
+                  {/* Honeypot Spam Protection */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    style={{ display: 'none' }}
+                    checked={!!contactForm.botcheck}
+                    onChange={(e) => setContactForm({ ...contactForm, botcheck: e.target.checked ? 'true' : '' })}
+                  />
+
                   <div className="form-group">
                     <label htmlFor="contact-name">Your Full Name *</label>
                     <input
@@ -217,9 +259,23 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-primary btn-lg w-full">
-                    <Send size={16} />
-                    <span>Send Message</span>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-full"
+                    disabled={isSubmitting}
+                    style={{ opacity: isSubmitting ? 0.75 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={16} />
+                        <span>Send Message</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}

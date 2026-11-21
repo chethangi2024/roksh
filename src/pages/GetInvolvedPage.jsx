@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Heart, Users, Home, Package, CheckCircle2, Send, ShieldCheck } from 'lucide-react';
+import { Heart, Users, Home, Package, CheckCircle2, Send, ShieldCheck, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
+import { submitToWeb3Forms } from '../services/web3forms';
 import './GetInvolvedPage.css';
 
 export default function GetInvolvedPage({ onOpenDonate }) {
@@ -13,17 +14,51 @@ export default function GetInvolvedPage({ onOpenDonate }) {
     interest: 'feeding',
     experience: '',
     hasVehicle: false,
+    botcheck: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName || !formData.email || !formData.phone) {
       showToast('Please fill in your name, email, and phone number.', 'error');
       return;
     }
-    setSubmitted(true);
-    showToast('Thank you! Your volunteer interest has been received. Our team will contact you on WhatsApp.');
+
+    if (formData.botcheck) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await submitToWeb3Forms(
+        {
+          name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          area: formData.area || 'Not specified',
+          interest: formData.interest,
+          experience: formData.experience || 'None mentioned',
+          has_vehicle: formData.hasVehicle ? 'Yes' : 'No',
+          from_page: 'Get Involved / Volunteer Application',
+        },
+        {
+          subject: `New Volunteer Application: ${formData.fullName} (${formData.interest})`,
+        }
+      );
+
+      if (response.success) {
+        setSubmitted(true);
+        showToast('Thank you! Your volunteer interest has been received. Our team will contact you on WhatsApp.', 'success');
+      } else {
+        showToast(response.message || 'Failed to submit application. Please try again.', 'error');
+      }
+    } catch (err) {
+      showToast('A network error occurred. Please try again later.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -112,7 +147,7 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                 </p>
                 <button
                   type="button"
-                  onClick={() => { setSubmitted(false); setFormData({ fullName: '', email: '', phone: '', area: '', interest: 'feeding', experience: '', hasVehicle: false }); }}
+                  onClick={() => { setSubmitted(false); setFormData({ fullName: '', email: '', phone: '', area: '', interest: 'feeding', experience: '', hasVehicle: false, botcheck: '' }); }}
                   className="btn btn-secondary btn-sm mt-4"
                 >
                   Submit Another Response
@@ -120,6 +155,15 @@ export default function GetInvolvedPage({ onOpenDonate }) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="signup-form">
+                {/* Honeypot Spam Protection */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  style={{ display: 'none' }}
+                  checked={!!formData.botcheck}
+                  onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked ? 'true' : '' })}
+                />
+
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label htmlFor="fullName">Full Name *</label>
@@ -210,9 +254,23 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                 </div>
 
                 <div className="form-submit-row">
-                  <button type="submit" className="btn btn-primary btn-lg w-full">
-                    <Send size={16} />
-                    <span>Submit Volunteer Application</span>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-full"
+                    disabled={isSubmitting}
+                    style={{ opacity: isSubmitting ? 0.75 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>Submitting Application...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={16} />
+                        <span>Submit Volunteer Application</span>
+                      </>
+                    )}
                   </button>
                   <p className="form-privacy-note">
                     <ShieldCheck size={14} color="#15803D" />

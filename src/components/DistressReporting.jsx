@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MessageCircle, AlertTriangle, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MessageCircle, AlertTriangle, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { organizationData } from '../data/organization';
+import { submitToWeb3Forms } from '../services/web3forms';
 
 export default function DistressReporting() {
   const [contactForm, setContactForm] = useState({
@@ -8,13 +9,44 @@ export default function DistressReporting() {
     email: '',
     subject: '',
     message: '',
+    botcheck: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
-    setContactSubmitted(true);
+    if (contactForm.botcheck) return;
+
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const res = await submitToWeb3Forms(
+        {
+          name: contactForm.name,
+          email: contactForm.email,
+          subject: contactForm.subject,
+          message: contactForm.message,
+          from_page: 'Distress / Contact Section',
+        },
+        {
+          subject: `Distress & Enquiry: ${contactForm.subject || contactForm.name}`,
+        }
+      );
+
+      if (res.success) {
+        setContactSubmitted(true);
+      } else {
+        setErrorMsg(res.message || 'Failed to send message. Please try again.');
+      }
+    } catch (err) {
+      setErrorMsg('A network error occurred. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -252,9 +284,29 @@ export default function DistressReporting() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
-                  <Send size={16} />
-                  <span>Send Message</span>
+                {errorMsg && (
+                  <div style={{ color: '#BE123C', backgroundColor: '#FFF1F2', padding: '0.75rem', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem' }}>
+                    {errorMsg}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={isSubmitting}
+                  style={{ width: '100%', marginTop: '0.5rem', opacity: isSubmitting ? 0.75 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </form>
             ) : (
@@ -269,7 +321,7 @@ export default function DistressReporting() {
                   Thank you for reaching out. We will review your message and reply to <strong>{contactForm.email}</strong> shortly.
                 </p>
                 <button
-                  onClick={() => setContactSubmitted(false)}
+                  onClick={() => { setContactSubmitted(false); setContactForm({ name: '', email: '', subject: '', message: '', botcheck: '' }); }}
                   className="btn btn-secondary btn-sm"
                   style={{ marginTop: '1.25rem' }}
                 >

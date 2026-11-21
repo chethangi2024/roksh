@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Users, Package, HeartHandshake, CheckCircle2, Send, MessageCircle } from 'lucide-react';
+import { Users, Package, HeartHandshake, CheckCircle2, Send, MessageCircle, Loader2 } from 'lucide-react';
 import { organizationData } from '../data/organization';
+import { submitToWeb3Forms } from '../services/web3forms';
 
 export default function VolunteerForm() {
   const [formData, setFormData] = useState({
@@ -11,13 +12,47 @@ export default function VolunteerForm() {
     interest: 'feeding',
     availability: 'weekends',
     message: '',
+    botcheck: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (formData.botcheck) return;
+
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const res = await submitToWeb3Forms(
+        {
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email || 'Not provided',
+          area: formData.area,
+          interest: formData.interest,
+          availability: formData.availability,
+          message: formData.message || 'No additional message',
+          from_page: 'Volunteer Form Component',
+        },
+        {
+          subject: `Volunteer Application: ${formData.name} (${formData.area})`,
+        }
+      );
+
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMsg(res.message || 'Failed to submit application. Please try again.');
+      }
+    } catch (err) {
+      setErrorMsg('A network error occurred. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const supplyChecklist = [
@@ -213,9 +248,29 @@ export default function VolunteerForm() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
-                  <Send size={16} />
-                  <span>Submit Volunteer Application</span>
+                {errorMsg && (
+                  <div style={{ color: '#BE123C', backgroundColor: '#FFF1F2', padding: '0.75rem', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem' }}>
+                    {errorMsg}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={isSubmitting}
+                  style={{ width: '100%', marginTop: '0.5rem', opacity: isSubmitting ? 0.75 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>Submitting Application...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} />
+                      <span>Submit Volunteer Application</span>
+                    </>
+                  )}
                 </button>
               </form>
             ) : (
@@ -230,7 +285,7 @@ export default function VolunteerForm() {
                   Thank you, <strong>{formData.name}</strong>. Our volunteer coordinator will reach out to you on <strong>{formData.phone}</strong> regarding feeding and rescue opportunities in {formData.area}.
                 </p>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => { setSubmitted(false); setFormData({ name: '', phone: '', email: '', area: '', interest: 'feeding', availability: 'weekends', message: '', botcheck: '' }); }}
                   className="btn btn-secondary btn-sm"
                   style={{ marginTop: '1.25rem' }}
                 >
