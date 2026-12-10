@@ -1,14 +1,14 @@
 .site-footer {
   background-color: var(--surface-dark);
-  color: #D1D5DB;
+  color: #D6D1C9;
   padding-top: 64px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-dark);
   margin-top: auto;
 }
 
 .footer-container {
   display: grid;
-  grid-template-columns: 2fr 1fr 1.3fr 1.5fr;
+  grid-template-columns: 1.9fr 1fr 1.3fr 1.4fr;
   gap: 40px;
   padding-bottom: 56px;
 }
@@ -16,99 +16,100 @@
 .footer-brand-link {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .footer-logo {
   border-radius: 50%;
-  border: 1.5px solid var(--primary-amber);
+  border: 1px solid var(--border-dark);
   background-color: #FFF;
 }
 
 .footer-brand-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #FFF;
-  line-height: 1.1;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.15;
 }
 
 .footer-brand-sub {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary-amber);
-  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #A69F95;
+  font-weight: 400;
 }
 
 .footer-mission-text {
   font-size: 0.9rem;
-  line-height: 1.6;
-  color: #9CA3AF;
-  margin-bottom: 22px;
+  line-height: 1.65;
+  color: #A69F95;
+  margin-bottom: 20px;
   max-width: 320px;
 }
 
 .footer-social-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .footer-social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFF;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all var(--transition-fast);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-dark-card);
+  color: #D6D1C9;
+  border: 1px solid var(--border-dark);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .footer-social-icon:hover {
-  background: var(--primary-amber);
-  color: #121316;
-  border-color: var(--primary-amber);
-  transform: translateY(-2px);
+  background: var(--surface-dark-muted);
+  color: var(--text-white);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .footer-col-title {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: #FFF;
-  letter-spacing: 0.02em;
-  margin-bottom: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-white);
+  letter-spacing: 0;
+  margin-bottom: 16px;
 }
 
 .footer-links-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .footer-links-list a {
   font-size: 0.9rem;
-  color: #9CA3AF;
+  color: #A69F95;
   transition: color var(--transition-fast);
 }
 
 .footer-links-list a:hover {
-  color: var(--primary-amber);
-  padding-left: 4px;
+  color: var(--text-white);
 }
 
 .footer-contact-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .footer-contact-list li {
@@ -116,47 +117,47 @@
   align-items: flex-start;
   gap: 10px;
   font-size: 0.9rem;
-  color: #D1D5DB;
+  color: #D6D1C9;
 }
 
 .contact-icon {
-  color: var(--primary-amber);
+  color: #A69F95;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .footer-contact-list a:hover {
-  color: var(--primary-amber);
+  color: var(--text-white);
 }
 
 .footer-distress-box {
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: var(--surface-dark-card);
+  border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: 16px;
 }
 
 .distress-box-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #F87171;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-white);
+  letter-spacing: 0;
+  margin-bottom: 4px;
 }
 
 .footer-distress-box p {
-  font-size: 0.8rem;
-  color: #E5E7EB;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  color: #A69F95;
+  line-height: 1.5;
   margin-bottom: 8px;
 }
 
 .distress-box-link {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #FCA5A5;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary-amber);
 }
 
 .distress-box-link:hover {
@@ -167,50 +168,50 @@
 .footer-upi-card {
   background: var(--surface-dark-card);
   border: 1px solid var(--border-dark);
-  border-radius: var(--radius-lg);
-  padding: 18px;
+  border-radius: var(--radius-md);
+  padding: 16px;
 }
 
 .upi-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .upi-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--primary-amber);
-  font-weight: 700;
+  font-size: 0.8125rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-white);
+  font-weight: 500;
 }
 
 .bank-name {
   font-size: 0.75rem;
-  color: #9CA3AF;
+  color: #A69F95;
 }
 
 .upi-code-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 10px 14px;
+  background: #0F0F0E;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 10px;
+  border: 1px solid var(--border-dark);
+  margin-bottom: 8px;
 }
 
 .upi-code {
-  font-family: monospace;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #FFF;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-white);
 }
 
 .btn-copy-upi {
-  color: #D1D5DB;
+  color: #D6D1C9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,17 +225,17 @@
 }
 
 .upi-note {
-  font-size: 0.76rem;
-  color: #9CA3AF;
-  margin-bottom: 14px;
+  font-size: 0.75rem;
+  color: #A69F95;
+  margin-bottom: 12px;
 }
 
 /* Footer Bottom Bar */
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 22px 0;
+  padding: 20px 0;
   font-size: 0.84rem;
-  color: #9CA3AF;
+  color: #A69F95;
 }
 
 .footer-bottom-inner {
@@ -252,25 +253,21 @@
   flex-wrap: wrap;
 }
 
-.authenticity-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: #86EFAC;
-  font-weight: 500;
+.footer-legal-links a:hover {
+  color: var(--text-white);
 }
 
 @media (max-width: 992px) {
   .footer-container {
     grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 }
 
 @media (max-width: 640px) {
   .footer-container {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
   .footer-bottom-inner {
     flex-direction: column;

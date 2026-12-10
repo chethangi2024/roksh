@@ -3,13 +3,13 @@
    ========================================================================== */
 
 .distress-alert-banner {
-  background: linear-gradient(90deg, #161719 0%, #201314 100%);
-  color: #FFF;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+  background-color: var(--surface-dark);
+  color: var(--text-white);
+  border-bottom: 1px solid var(--border-dark);
   position: relative;
   z-index: 101;
-  font-size: 0.82rem;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   padding: 8px 0;
 }
 
@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   text-align: center;
 }
@@ -34,42 +34,46 @@
   align-items: center;
 }
 
+.distress-icon svg {
+  color: var(--primary-amber) !important;
+}
+
 .distress-text {
-  color: #F3F4F6;
+  color: var(--text-white);
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .distress-lead {
-  color: #E5E7EB;
-  font-weight: 500;
+  color: #D6D1C9;
+  font-weight: 400;
 }
 
 .distress-links-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 .distress-link-protocol {
-  color: #FCA5A5;
-  font-weight: 600;
+  color: var(--text-white);
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition-fast);
 }
 
 .distress-link-protocol:hover {
-  color: #FFF;
+  color: var(--primary-amber);
 }
 
 .distress-sep {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.3);
   font-size: 0.8em;
 }
 
@@ -77,34 +81,29 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #86EFAC;
-  font-weight: 600;
+  color: var(--primary-amber);
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition-fast);
 }
 
 .distress-link-whatsapp:hover {
-  color: #BBF7D0;
+  color: #FCD34D;
 }
 
 /* Tablet & Mobile responsive styles */
 @media (max-width: 768px) {
   .distress-alert-banner {
-    padding: 7px 0;
+    padding: 8px 0;
     font-size: 0.78rem;
-    line-height: 1.38;
-  }
-  
-  .distress-banner-inner {
-    gap: 8px;
   }
 }
 
 @media (max-width: 540px) {
   .distress-alert-banner {
-    padding: 6px 0;
-    font-size: 0.74rem;
+    padding: 8px 0;
+    font-size: 0.75rem;
   }
 
   .distress-banner-inner {
@@ -123,25 +122,24 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
+    gap: 4px;
     text-align: left;
   }
 
   .distress-lead {
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .distress-links-wrap {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     flex-wrap: wrap;
-    padding-top: 1px;
   }
 }
 
 @media (max-width: 340px) {
   .distress-alert-banner {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
   }
 }

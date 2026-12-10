@@ -3,25 +3,26 @@
 }
 
 .legal-body-section {
-  padding: 60px 0;
+  padding: 56px 0;
 }
 
 .legal-content-box {
   max-width: 820px;
-  background: #FFF;
+  background: var(--surface-card);
   border-radius: var(--radius-lg);
   padding: 48px;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 
 .legal-content-box h2 {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--text-main);
+  letter-spacing: -0.01em;
   margin-top: 32px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .legal-content-box h2:first-of-type {
@@ -29,7 +30,7 @@
 }
 
 .legal-content-box p {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--text-muted);
   line-height: 1.7;
   margin-bottom: 16px;
@@ -45,19 +46,26 @@
 }
 
 .legal-content-box li {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+.legal-content-box li strong {
+  color: var(--text-main);
 }
 
 .legal-content-box a {
   color: var(--primary-amber-dark);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
 }
 
 @media (max-width: 700px) {
+  .legal-body-section {
+    padding: 36px 0;
+  }
   .legal-content-box {
-    padding: 28px 20px;
+    padding: 24px 20px;
   }
 }

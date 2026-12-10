@@ -43,6 +43,8 @@ export default function AboutPage({ onOpenDonate }) {
                 src="/assets/feeding/feeding-cauldron-boot.jpeg" 
                 alt="Roksh volunteers preparing fresh hot meals for community animals" 
                 className="narrative-img"
+                loading="lazy"
+                decoding="async"
               />
               <div className="narrative-frame-caption">
                 <span>Roksh volunteer feeding team in action across Bengaluru routes</span>

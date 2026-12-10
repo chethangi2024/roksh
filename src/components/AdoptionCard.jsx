@@ -16,6 +16,7 @@ export default function AdoptionCard({ dog, onSelect }) {
           alt={dog.altText || `Adoption poster for ${dog.name}`} 
           className="poster-card-img"
           loading="lazy"
+          decoding="async"
         />
       </div>
 

@@ -1,15 +1,15 @@
 .donate-page {
-  padding-bottom: 80px;
+  padding-bottom: 0;
 }
 
 .payment-hub-section {
-  padding: 80px 0;
+  padding: 72px 0;
 }
 
 .hub-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 50px;
+  gap: 48px;
   align-items: flex-start;
 }
 
@@ -17,81 +17,82 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .tier-card {
-  background: #FFF;
-  border: 1.5px solid var(--border-light);
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   padding: 20px;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   display: flex;
   flex-direction: column;
 }
 
 .tier-card:hover {
-  border-color: var(--primary-amber);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
 }
 
 .tier-card.active {
-  border-color: var(--primary-amber);
-  background: #FFFDF8;
-  box-shadow: 0 0 0 2px var(--primary-amber);
+  border-color: var(--primary-amber-dark);
+  background: var(--surface-tint);
+  box-shadow: 0 0 0 1px var(--primary-amber-dark);
 }
 
 .tier-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .tier-amount-val {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text-main);
 }
 
-.tier-tag-pill {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #15803D;
-  background: #DCFCE7;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
+.tier-tag-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .tier-title {
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 6px;
 }
 
 .tier-desc {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .custom-amt-card {
-  background: #FFF;
-  border: 1.5px solid var(--border-light);
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 18px 24px;
+  padding: 20px;
   margin-bottom: 24px;
 }
 
 .custom-label {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--text-main);
   margin-bottom: 8px;
 }
@@ -100,19 +101,20 @@
   display: flex;
   align-items: center;
   background: var(--surface-canvas);
-  border: 1.5px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 6px 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-control);
+  padding: 8px 14px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .custom-input-group:focus-within {
-  border-color: var(--primary-amber);
-  background: #FFF;
+  border-color: var(--primary-amber-dark);
+  background: var(--surface-card);
 }
 
 .rupee-sign {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 500;
   color: var(--text-muted);
   margin-right: 8px;
 }
@@ -120,66 +122,68 @@
 .custom-input-group input {
   border: none;
   background: transparent;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text-main);
   width: 100%;
 }
 
-.mobile-intent-large {
+.mobile-intent-large,
+.btn.mobile-intent-large {
   display: none;
 }
 
 /* Vault Payment Card */
 .vault-payment-card {
-  background: #FFF;
-  border-radius: 28px;
-  padding: 36px 30px;
-  box-shadow: var(--shadow-lg);
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
 }
 
 .vault-logo {
   border-radius: 50%;
-  border: 2px solid var(--primary-amber);
-  margin-bottom: 12px;
+  border: 1px solid var(--border-light);
+  margin: 0 auto 12px;
 }
 
 .vault-head-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 4px;
 }
 
 .vault-head-sub {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  color: var(--primary-amber-dark);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.84rem;
+  text-transform: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .vault-qr-wrapper {
-  background: var(--surface-canvas);
-  border: 2px dashed var(--border-light);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 24px 0;
+  margin: 20px 0;
 }
 
 .vault-qr-img {
   width: 180px;
   height: 180px;
   object-fit: contain;
-  background: #FFF;
+  background: var(--surface-card);
   padding: 8px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
 }
 
 .qr-scan-guide {
@@ -187,7 +191,7 @@
   color: var(--text-muted);
   text-align: center;
   margin-top: 12px;
-  line-height: 1.4;
+  line-height: 1.45;
   max-width: 240px;
 }
 
@@ -195,25 +199,27 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .table-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-light);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  gap: 12px;
 }
 
 .row-label {
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .row-val {
   color: var(--text-main);
+  font-weight: 600;
   text-align: right;
 }
 
@@ -224,75 +230,88 @@
 }
 
 .row-code {
-  font-family: monospace;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: 500;
   color: var(--text-main);
-  background: var(--primary-amber-light);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .btn-copy-mini {
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
   background: var(--surface-dark);
-  color: #FFF;
+  color: var(--text-white);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-copy-mini:hover {
+  background: var(--surface-dark-muted);
 }
 
 .tax-notice-box {
-  background: #FEF3C7;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 12px 16px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.78rem;
-  color: #92400E;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tax-notice-box strong {
+  color: var(--text-main);
 }
 
 /* Allocation Section */
 .fund-allocation-section {
-  padding: 80px 0;
-  background-color: #F8F5EE;
+  padding: 72px 0 80px;
+  background-color: var(--surface-subtle);
   border-top: 1px solid var(--border-light);
 }
 
 .allocation-grid {
-  gap: 28px;
+  gap: 24px;
 }
 
 .allocation-card {
-  background: #FFF;
-  padding: 36px 30px;
+  background: var(--surface-card);
+  padding: 28px 24px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 
 .alloc-percent {
   font-family: var(--font-display);
-  font-size: 2.8rem;
-  font-weight: 800;
+  font-size: 2.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--primary-amber-dark);
   line-height: 1;
+  letter-spacing: -0.02em;
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .alloc-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.18rem;
+  font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .alloc-desc {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -300,25 +319,30 @@
 @media (max-width: 900px) {
   .hub-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
   .tiers-grid {
     grid-template-columns: 1fr;
   }
-  .mobile-intent-large {
+  .mobile-intent-large,
+  .btn.mobile-intent-large {
     display: flex;
   }
 }
 
 @media (max-width: 600px) {
+  .payment-hub-section,
+  .fund-allocation-section {
+    padding: 48px 0;
+  }
   .vault-payment-card {
-    padding: 24px 18px;
-    border-radius: var(--radius-lg);
+    padding: 24px 16px;
   }
   .custom-amt-card {
-    padding: 16px 18px;
+    padding: 16px;
   }
   .allocation-card {
-    padding: 24px 18px;
+    padding: 24px 20px;
   }
 }
 
@@ -328,5 +352,7 @@
     align-items: flex-start;
     gap: 4px;
   }
+  .row-val {
+    text-align: left;
+  }
 }
-

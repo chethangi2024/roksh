@@ -54,6 +54,7 @@ export default function ImageComparisonSlider({
         src={afterImage} 
         alt={`${altText} - ${afterLabel}`}
         className="comparison-img after-img" 
+        decoding="async"
       />
       <span className="comparison-badge badge-after">{afterLabel}</span>
 
@@ -66,6 +67,7 @@ export default function ImageComparisonSlider({
           src={beforeImage} 
           alt={`${altText} - ${beforeLabel}`}
           className="comparison-img before-img" 
+          decoding="async"
         />
         <span className="comparison-badge badge-before">{beforeLabel}</span>
       </div>

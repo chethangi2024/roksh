@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Heart, Copy, Check, ShieldCheck, AlertCircle, ExternalLink, QrCode, FileText } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useToast } from '../context/ToastContext';
 import siteContent from '../data/siteContent.json';
 import './DonatePage.css';
@@ -32,12 +31,6 @@ export default function DonatePage() {
     navigator.clipboard.writeText(siteContent.banking.upiId);
     setCopied(true);
     showToast('UPI ID copied: ' + siteContent.banking.upiId);
-    confetti({
-      particleCount: 60,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#F5A623', '#15803D', '#BE123C']
-    });
     setTimeout(() => setCopied(false), 3000);
   };
 

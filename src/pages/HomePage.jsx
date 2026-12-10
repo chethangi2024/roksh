@@ -97,6 +97,7 @@ export default function HomePage({ onOpenDonate }) {
                 src="/assets/rescues/sapna-hero.jpeg" 
                 alt="Sapna, a rescued Labrador smiling radiantly in her harness during recovery under Roksh care" 
                 className="hero-primary-photo"
+                decoding="async"
               />
               <div className="hero-caption-card">
                 <h4 className="floating-title">Sapna: TVT Chemotherapy Recovery</h4>
@@ -132,6 +133,8 @@ export default function HomePage({ onOpenDonate }) {
                   src={latestRescue.heroImage} 
                   alt="Sapna smiling in recovery" 
                   className="featured-frame-img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="frame-overlay-tag">Active Recovery Progress</span>
               </div>
@@ -141,6 +144,8 @@ export default function HomePage({ onOpenDonate }) {
                     src="/assets/rescues/sapna-street.png" 
                     alt="Sapna abandoned on street before rescue" 
                     className="sub-frame-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="sub-frame-tag">Street Abandonment</span>
                 </div>
@@ -149,6 +154,8 @@ export default function HomePage({ onOpenDonate }) {
                     src="/assets/rescues/sapna-treatment.png" 
                     alt="Sapna receiving IV chemotherapy at veterinary clinic" 
                     className="sub-frame-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="sub-frame-tag">Clinic Chemotherapy</span>
                 </div>
@@ -367,6 +374,8 @@ export default function HomePage({ onOpenDonate }) {
                   src={siteContent.banking.qrImage} 
                   alt="Official IDFC First Bank QR Code for Roksh Samsthe Foundation"
                   className="vault-qr-image" 
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="vault-qr-text">Scan with any UPI App</span>
               </div>

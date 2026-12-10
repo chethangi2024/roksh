@@ -70,6 +70,8 @@ export default function OurWorkPage({ onOpenDonate }) {
                 src="/assets/rescues/sapna-treatment.png" 
                 alt="Rescued dog receiving veterinary care and treatment under Roksh care"
                 className="pillar-full-img" 
+                loading="lazy"
+                decoding="async"
               />
               <span className="visual-caption">Clinical veterinary care and treatment for injured street animals</span>
             </div>
@@ -125,6 +127,8 @@ export default function OurWorkPage({ onOpenDonate }) {
                 src="/assets/feeding/feeding-cauldron-boot.jpeg" 
                 alt="Roksh volunteers preparing and serving wholesome cooked meals during feeding drives"
                 className="pillar-full-img" 
+                loading="lazy"
+                decoding="async"
               />
               <span className="visual-caption">Organised feeding drives providing wholesome cooked meals in Bengaluru</span>
             </div>
@@ -176,6 +180,8 @@ export default function OurWorkPage({ onOpenDonate }) {
                 src="/assets/adoption/Siddu@2x.png" 
                 alt="Siddu in safe boarding ready for adoption with official poster"
                 className="pillar-full-img" 
+                loading="lazy"
+                decoding="async"
               />
               <span className="visual-caption">Connecting healthy, rescued animals with vetted, loving adoptive families</span>
             </div>
@@ -337,6 +343,8 @@ export default function OurWorkPage({ onOpenDonate }) {
                 src="/assets/feeding/feeding-mother-pups.jpeg" 
                 alt="Community volunteers protecting and nurturing mother dog and puppies"
                 className="pillar-full-img" 
+                loading="lazy"
+                decoding="async"
               />
               <span className="visual-caption">Grassroots community outreach fostering compassion and animal protection</span>
             </div>

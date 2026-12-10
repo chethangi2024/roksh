@@ -73,7 +73,7 @@ export default function RescueDetailPage({ onOpenDonate }) {
             </div>
           ) : (
             <div className="single-detail-frame">
-              <img src={rescue.heroImage} alt={displayName} className="single-frame-img" />
+              <img src={rescue.heroImage} alt={displayName} className="single-frame-img" decoding="async" />
             </div>
           )}
         </div>
@@ -119,6 +119,7 @@ export default function RescueDetailPage({ onOpenDonate }) {
                       <img 
                         src={item.url} 
                         alt={item.caption || `${displayName} documentary photo ${i + 1}`} 
+                        loading="lazy"
                         decoding="async"
                       />
                       {item.caption && (
@@ -188,7 +189,7 @@ export default function RescueDetailPage({ onOpenDonate }) {
           <div className="grid-2 related-grid">
             {otherRescues.map((item) => (
               <div key={item.id} className="related-rescue-card card-hover">
-                <img src={item.heroImage} alt={item.animalName || item.name} className="related-img" />
+                <img src={item.heroImage} alt={item.animalName || item.name} className="related-img" loading="lazy" decoding="async" />
                 <div className="related-content">
                   <h4 className="related-title">
                     <Link to={`/rescues/${item.id}`}>{item.animalName || item.name}: {item.title}</Link>

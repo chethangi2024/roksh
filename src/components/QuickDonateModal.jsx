@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { X, Copy, Check, ShieldCheck, ExternalLink, QrCode } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useToast } from '../context/ToastContext';
 import siteContent from '../data/siteContent.json';
 import './QuickDonateModal.css';
@@ -61,14 +60,6 @@ export default function QuickDonateModal({ isOpen, onClose, initialTier = null }
     navigator.clipboard.writeText(siteContent.banking.upiId);
     setCopied(true);
     showToast('UPI ID copied: ' + siteContent.banking.upiId);
-    
-    // Trigger festive burst
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#F5A623', '#15803D', '#BE123C']
-    });
 
     setTimeout(() => setCopied(false), 3000);
   };
