@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ArrowRight, CheckCircle2, ShieldCheck, Stethoscope, Sparkles, AlertCircle } from 'lucide-react';
 import './OurWorkPage.css';
 
-export default function OurWorkPage({ onOpenDonate }) {
+export default function OurWorkPage() {
   return (
     <div className="our-work-page">
       {/* Header */}
@@ -54,14 +54,13 @@ export default function OurWorkPage({ onOpenDonate }) {
                 <span>Explore Rescues Archive</span>
                 <ArrowRight size={14} />
               </Link>
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(5000)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-sm"
               >
                 <Heart size={14} fill="currentColor" strokeWidth={0} />
                 <span>Support Medical Care (₹5,000)</span>
-              </button>
+              </Link>
             </div>
           </div>
           <div className="pillar-visual-side">
@@ -111,14 +110,13 @@ export default function OurWorkPage({ onOpenDonate }) {
               </div>
             </div>
             <div className="pillar-action-row">
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(3000)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-sm"
               >
                 <Heart size={14} fill="currentColor" strokeWidth={0} />
                 <span>Vaccinate & Protect (₹3,000)</span>
-              </button>
+              </Link>
             </div>
           </div>
           <div className="pillar-visual-side">
@@ -221,14 +219,13 @@ export default function OurWorkPage({ onOpenDonate }) {
               </div>
             </div>
             <div className="pillar-action-row">
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(3000)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-sm"
               >
                 <Heart size={14} fill="currentColor" strokeWidth={0} />
                 <span>Support Collar Drives (₹3,000)</span>
-              </button>
+              </Link>
             </div>
           </div>
           <div className="pillar-visual-side">
@@ -276,14 +273,13 @@ export default function OurWorkPage({ onOpenDonate }) {
               </div>
             </div>
             <div className="pillar-action-row">
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(5000)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-sm"
               >
                 <Heart size={14} fill="currentColor" strokeWidth={0} />
                 <span>Support Sterilisation (₹5,000)</span>
-              </button>
+              </Link>
             </div>
           </div>
           <div className="pillar-visual-side">

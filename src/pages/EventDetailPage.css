@@ -1,0 +1,768 @@
+/* ==========================================================================
+   PAWSPALOOZA 2027 LANDING PAGE — ROKSH DESIGN SYSTEM WITH RESTRAINED ACCENTS
+   ========================================================================== */
+
+.paw-page {
+  --pw-cream: #FAF8F5;
+  --pw-warm: #F3EFE8;
+  --pw-onyx: #18191B;
+  --pw-dark: #121316;
+  --pw-amber: #F5A623;
+  --pw-amber-dark: #C67704;
+  --pw-amber-soft: #FEF4DF;
+  --pw-coral: #C84D3D;
+  --pw-coral-soft: #FBF0EE;
+  --pw-teal: #126A5F;
+  --pw-teal-soft: #EDF6F5;
+  --pw-sky: #1D5DB8;
+  --pw-sky-soft: #EFF4FB;
+  --pw-green: #1B6B40;
+  --pw-green-soft: #EEF6F1;
+
+  background-color: var(--pw-cream);
+  color: var(--pw-onyx);
+}
+
+/* Breadcrumb Bar */
+.paw-breadcrumb-bar {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 0;
+}
+
+.paw-breadcrumb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.paw-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pw-onyx);
+}
+
+.paw-back-link:hover {
+  color: var(--pw-amber-dark);
+}
+
+.paw-status-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.paw-status-text.is-upcoming {
+  color: var(--pw-amber-dark);
+}
+
+.paw-status-text.is-past {
+  color: var(--text-muted);
+}
+
+/* Hero */
+.paw-hero {
+  background-color: var(--pw-cream);
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.paw-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.paw-hero-copy,
+.paw-hero-visual,
+.paw-split-text,
+.paw-split-visual,
+.paw-safety-photo,
+.paw-safety-content {
+  min-width: 0;
+}
+
+.paw-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.35rem);
+  font-weight: 600;
+  color: var(--pw-onyx);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.paw-hero-tagline {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--pw-teal);
+  margin-bottom: 16px;
+}
+
+.paw-hero-lead {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 54ch;
+  margin-bottom: 24px;
+}
+
+.paw-hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.paw-meta-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+}
+
+.paw-meta-chip.chip-full {
+  grid-column: 1 / -1;
+}
+
+.paw-meta-chip svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--text-muted);
+}
+
+.chip-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.paw-meta-chip strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  line-height: 1.4;
+}
+
+.paw-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.paw-hero-photo-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  background-color: var(--surface-media);
+  aspect-ratio: 4 / 3;
+}
+
+.paw-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Hosts & Organisers */
+.paw-organisers-section {
+  background-color: #FFFFFF;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.paw-organisers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.paw-org-card {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--pw-cream);
+  border: 1px solid var(--border-light);
+}
+
+.paw-org-card.accent-sky .paw-org-role { color: var(--pw-sky); }
+.paw-org-card.accent-amber .paw-org-role { color: var(--pw-amber-dark); }
+.paw-org-card.accent-teal .paw-org-role { color: var(--pw-teal); }
+
+.paw-org-role {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.paw-org-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+}
+
+/* Sections */
+.paw-section {
+  padding: 64px 0;
+}
+
+.paw-section-cream {
+  background-color: var(--pw-cream);
+}
+
+.paw-section-warm {
+  background-color: var(--pw-warm);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.paw-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--pw-onyx);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.paw-section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+.paw-section-header {
+  margin-bottom: 32px;
+}
+
+.paw-header-center {
+  text-align: center;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.paw-header-center .paw-section-desc {
+  margin: 0 auto;
+}
+
+/* Fashion Show Split */
+.paw-split-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.paw-prizes-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.paw-prize-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+}
+
+.prize-1 svg { color: var(--pw-amber-dark); }
+.prize-2 svg { color: var(--pw-sky); }
+.prize-3 svg { color: var(--pw-coral); }
+
+.paw-prize-card strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+}
+
+.paw-prize-note {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.paw-rounded-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--surface-media);
+}
+
+.paw-feature-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* 7 Competition Categories */
+.paw-sub-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+}
+
+.paw-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.paw-cat-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-xs);
+}
+
+.paw-cat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accent-coral .paw-cat-icon, .accent-coral .paw-award-icon { background-color: var(--pw-coral-soft); color: var(--pw-coral); }
+.accent-amber .paw-cat-icon, .accent-amber .paw-award-icon { background-color: var(--pw-amber-soft); color: var(--pw-amber-dark); }
+.accent-teal .paw-cat-icon, .accent-teal .paw-award-icon { background-color: var(--pw-teal-soft); color: var(--pw-teal); }
+.accent-sky .paw-cat-icon, .accent-sky .paw-award-icon { background-color: var(--pw-sky-soft); color: var(--pw-sky); }
+.accent-green .paw-cat-icon, .accent-green .paw-award-icon { background-color: var(--pw-green-soft); color: var(--pw-green); }
+
+.paw-cat-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.paw-cat-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  margin-bottom: 4px;
+}
+
+.paw-cat-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Special Recognition Awards */
+.paw-awards-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.paw-awards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.paw-award-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.paw-award-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.paw-award-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paw-award-count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.paw-award-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  margin-bottom: 4px;
+}
+
+.paw-award-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Unified Registration Pricing & Benefits Panel */
+.paw-registration-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.paw-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.paw-price-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 32px;
+  text-align: center;
+  min-width: 0;
+}
+
+.paw-price-card + .paw-price-card {
+  border-left: 1px solid var(--border-light);
+}
+
+.paw-price-content {
+  margin-bottom: 24px;
+}
+
+.paw-price-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  margin-bottom: 8px;
+}
+
+.paw-price-amount {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pw-onyx);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.paw-price-note-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Integrated Participant Benefits Strip */
+.paw-benefits-strip {
+  background-color: var(--pw-warm);
+  border-top: 1px solid var(--border-light);
+  padding: 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paw-benefits-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--pw-onyx);
+}
+
+.paw-benefits-heading svg {
+  color: var(--pw-amber-dark);
+  flex-shrink: 0;
+}
+
+.paw-benefits-heading h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.paw-benefits-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: center;
+  gap: 12px 40px;
+}
+
+.paw-benefits-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--pw-onyx);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.paw-benefits-list li svg {
+  color: var(--pw-green);
+  flex-shrink: 0;
+}
+
+/* Safety & Form Details */
+.paw-safety-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.paw-safety-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  margin: 16px 0 24px;
+  font-size: 0.96rem;
+  color: var(--pw-onyx);
+}
+
+.paw-safety-callout svg {
+  color: var(--pw-green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.paw-form-details-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--pw-onyx);
+  margin-bottom: 12px;
+}
+
+.paw-form-details-heading svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.paw-form-details-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin-bottom: 24px;
+}
+
+.paw-form-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.paw-form-details-list li svg {
+  color: var(--pw-teal);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Closing / Venue */
+.paw-section-dark {
+  background-color: var(--pw-dark);
+  color: #F7F4EE;
+}
+
+.paw-closing-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.paw-section-dark .paw-closing-title {
+  font-family: var(--font-display);
+  color: #F7F4EE;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.paw-closing-address {
+  color: #D6D1C9;
+  font-size: 1rem;
+  max-width: 52ch;
+  margin-bottom: 4px;
+}
+
+.paw-closing-time {
+  color: var(--pw-amber);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.paw-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.paw-btn-on-dark {
+  background-color: transparent;
+  color: #F7F4EE;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.paw-btn-on-dark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .paw-hero-grid,
+  .paw-split-header,
+  .paw-awards-layout,
+  .paw-safety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paw-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .paw-benefits-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .paw-benefits-heading,
+  .paw-benefits-list li {
+    justify-content: flex-start;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .paw-section {
+    padding: 48px 0;
+  }
+
+  .paw-hero {
+    padding: 36px 0;
+  }
+
+  .paw-hero-grid {
+    gap: 28px;
+  }
+
+  .paw-organisers-grid,
+  .paw-pricing-grid,
+  .paw-awards-list,
+  .paw-categories-grid,
+  .paw-benefits-list,
+  .paw-form-details-list,
+  .paw-hero-meta-grid,
+  .paw-prizes-row {
+    grid-template-columns: 1fr;
+  }
+
+  .paw-price-card + .paw-price-card {
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .paw-benefits-heading,
+  .paw-benefits-list li {
+    justify-content: flex-start;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .paw-hero-actions,
+  .paw-closing-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .paw-hero-actions .btn,
+  .paw-closing-actions .btn,
+  .paw-safety-action .btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .paw-price-card {
+    padding: 24px 20px;
+  }
+
+  .paw-benefits-strip {
+    padding: 20px;
+  }
+}

@@ -5,7 +5,7 @@ import AdoptionCard from '../components/AdoptionCard';
 import PosterModal from '../components/PosterModal';
 import './AdoptPage.css';
 
-export default function AdoptPage({ onOpenDonate }) {
+export default function AdoptPage() {
   const [selectedDog, setSelectedDog] = useState(null);
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [genderFilter, setGenderFilter] = useState('all');

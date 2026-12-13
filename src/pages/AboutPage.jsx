@@ -4,7 +4,7 @@ import { ShieldCheck, Heart, Users, Target, Eye, Sparkles, CheckCircle2, ArrowRi
 import siteContent from '../data/siteContent.json';
 import './AboutPage.css';
 
-export default function AboutPage({ onOpenDonate }) {
+export default function AboutPage() {
   return (
     <div className="about-page">
       {/* Page Header */}
@@ -127,14 +127,13 @@ export default function AboutPage({ onOpenDonate }) {
             Your support makes emergency rescues, vital medical treatments, feeding drives, and adoption possible. Join our mission today.
           </p>
           <div className="flex-center-gap">
-            <button 
-              type="button" 
-              onClick={() => onOpenDonate()}
+            <Link
+              to="/donate"
               className="btn btn-primary btn-lg"
             >
               <Heart size={18} fill="currentColor" strokeWidth={0} />
               <span>Donate Now</span>
-            </button>
+            </Link>
             <Link to="/get-involved" className="btn btn-secondary btn-lg">
               <span>Volunteer with Us</span>
               <ArrowRight size={18} />

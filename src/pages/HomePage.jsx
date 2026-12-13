@@ -14,12 +14,13 @@ import {
   Check
 } from 'lucide-react';
 import RescueCard from '../components/RescueCard';
+import EventPromoBanner from '../components/EventPromoBanner';
 import { useToast } from '../context/ToastContext';
 import rescuesData from '../data/rescues.json';
 import siteContent from '../data/siteContent.json';
 import './HomePage.css';
 
-export default function HomePage({ onOpenDonate }) {
+export default function HomePage() {
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
 
@@ -58,15 +59,14 @@ export default function HomePage({ onOpenDonate }) {
             </div>
 
             <div className="hero-cta-group">
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate()} 
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-lg"
                 id="hero-donate-btn"
               >
                 <Heart size={18} fill="currentColor" strokeWidth={0} />
                 <span>Donate & Save a Life</span>
-              </button>
+              </Link>
 
               <Link to="/rescues" className="btn btn-secondary btn-lg">
                 <span>Explore Rescues Archive</span>
@@ -191,14 +191,13 @@ export default function HomePage({ onOpenDonate }) {
                   <ArrowRight size={16} />
                 </Link>
 
-                <button 
-                  type="button" 
-                  onClick={() => onOpenDonate(5000)}
+                <Link
+                  to="/donate"
                   className="btn btn-primary"
                 >
                   <Heart size={16} fill="currentColor" strokeWidth={0} />
                   <span>Support Medical Care (₹5,000)</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -215,10 +214,9 @@ export default function HomePage({ onOpenDonate }) {
 
             <div className="grid-3 rescues-showcase-grid">
               {otherRescues.map((rescue) => (
-                <RescueCard 
-                  key={rescue.id} 
-                  rescue={rescue} 
-                  onSupport={(r) => onOpenDonate(5000)} 
+                <RescueCard
+                  key={rescue.id}
+                  rescue={rescue}
                 />
               ))}
             </div>
@@ -273,13 +271,12 @@ export default function HomePage({ onOpenDonate }) {
                 Support emergency veterinary care, life-saving medicines, wound antiseptics, and community feeding drives with direct UPI transfer.
               </p>
               <div className="involve-card-footer">
-                <button 
-                  type="button" 
-                  onClick={() => onOpenDonate()}
+                <Link
+                  to="/donate"
                   className="btn btn-primary btn-sm w-full"
                 >
                   <span>Donate via UPI (roksh@idfcbank)</span>
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -383,6 +380,8 @@ export default function HomePage({ onOpenDonate }) {
           </div>
         </div>
       </section>
+
+      <EventPromoBanner />
     </div>
   );
 }

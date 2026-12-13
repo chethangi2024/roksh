@@ -1,0 +1,154 @@
+.not-found-page {
+  background-color: #FAF8F5;
+  padding: 5.5rem 0 6rem;
+  min-height: calc(100vh - var(--header-height) - 180px);
+  display: flex;
+  align-items: center;
+}
+
+.not-found-container {
+  display: flex;
+  justify-content: center;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 640px;
+  background-color: #F3EFE8;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 3.5rem 2.5rem 3rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.not-found-visual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.not-found-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 2px solid #F5A623;
+  padding: 4px;
+}
+
+.not-found-paw-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #F5A623;
+  color: #18191B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #F3EFE8;
+}
+
+.not-found-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-700);
+  margin-bottom: 0.85rem;
+}
+
+.not-found-title {
+  color: #18191B;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.not-found-description {
+  color: var(--text-muted);
+  font-size: 1.03rem;
+  line-height: 1.65;
+  max-width: 50ch;
+  margin: 0 auto 2rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.not-found-rescues-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #18191B;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.not-found-rescues-link:hover {
+  color: var(--amber-700);
+}
+
+@media (max-width: 640px) {
+  .not-found-page {
+    padding: 3.5rem 0 4rem;
+  }
+
+  .not-found-card {
+    padding: 2.5rem 1.35rem 2.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .not-found-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .not-found-description {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .not-found-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .not-found-card {
+    padding: 2rem 1rem 1.75rem;
+  }
+
+  .not-found-title {
+    font-size: 1.5rem;
+  }
+}

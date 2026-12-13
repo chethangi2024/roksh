@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Utensils, Calendar, MapPin, CheckCircle2, Heart, ShieldCheck, ArrowRight, Package } from 'lucide-react';
 import FeedingCard from '../components/FeedingCard';
 import feedingData from '../data/feeding.json';
@@ -11,7 +12,7 @@ const SPONSOR_PRESETS = [
   { amount: 7000, meals: 160, title: 'Full Route Sponsorship', desc: 'Funds an entire weekend industrial feeding drive' },
 ];
 
-export default function FeedingPage({ onOpenDonate }) {
+export default function FeedingPage() {
   const [selectedPreset, setSelectedPreset] = useState(1500);
 
   return (
@@ -83,10 +84,9 @@ export default function FeedingPage({ onOpenDonate }) {
 
           <div className="grid-3 feeding-grid">
             {feedingData.map((drive) => (
-              <FeedingCard 
-                key={drive.id} 
-                drive={drive} 
-                onSponsor={() => onOpenDonate(3000)} 
+              <FeedingCard
+                key={drive.id}
+                drive={drive}
               />
             ))}
           </div>
@@ -124,14 +124,13 @@ export default function FeedingPage({ onOpenDonate }) {
                 ))}
               </div>
 
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(selectedPreset)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-lg w-full mt-4"
               >
                 <Utensils size={18} />
                 <span>Sponsor This Meal Tier (₹{selectedPreset.toLocaleString('en-IN')})</span>
-              </button>
+              </Link>
             </div>
 
             <div className="sponsor-visual-side">

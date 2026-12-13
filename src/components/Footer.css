@@ -257,6 +257,15 @@
   color: var(--text-white);
 }
 
+.footer-credit {
+  color: #8A8279;
+  font-size: 0.8125rem;
+}
+
+.footer-credit a:hover {
+  color: var(--text-white);
+}
+
 @media (max-width: 992px) {
   .footer-container {
     grid-template-columns: 1fr 1fr;

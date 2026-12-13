@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext';
 import siteContent from '../data/siteContent.json';
 import './Footer.css';
 
-export default function Footer({ onOpenDonate }) {
+export default function Footer() {
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
 
@@ -78,6 +78,7 @@ export default function Footer({ onOpenDonate }) {
             <li><Link to="/our-work">Our Work</Link></li>
             <li><Link to="/rescues">Latest Rescues Archive</Link></li>
             <li><Link to="/adopt">Adopt a Dog</Link></li>
+            <li><Link to="/events">Events</Link></li>
             <li><Link to="/get-involved">Volunteer & Foster</Link></li>
             <li><Link to="/donate">Donate & Transparency</Link></li>
           </ul>
@@ -129,14 +130,13 @@ export default function Footer({ onOpenDonate }) {
             <p className="upi-note">
               Scan with GPay, PhonePe, Paytm, or BHIM.
             </p>
-            <button 
-              type="button" 
-              onClick={onOpenDonate}
+            <Link
+              to="/donate"
               className="btn btn-primary btn-sm w-full"
             >
               <Heart size={15} fill="currentColor" strokeWidth={0} />
               <span>View UPI QR Code</span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -146,6 +146,16 @@ export default function Footer({ onOpenDonate }) {
         <div className="container footer-bottom-inner">
           <p className="footer-copy">
             &copy; {new Date().getFullYear()} Roksh Samsthe Foundation. All rights reserved.
+          </p>
+          <p className="footer-credit">
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://growinvicta.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grow Invicta
+            </a>
           </p>
           <div className="footer-legal-links">
             <Link to="/privacy-policy">Privacy Policy</Link>

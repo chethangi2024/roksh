@@ -4,7 +4,7 @@ import { useToast } from '../context/ToastContext';
 import { submitToWeb3Forms } from '../services/web3forms';
 import './GetInvolvedPage.css';
 
-export default function GetInvolvedPage({ onOpenDonate }) {
+export default function GetInvolvedPage() {
   const { showToast } = useToast();
   const [formData, setFormData] = useState({
     fullName: '',

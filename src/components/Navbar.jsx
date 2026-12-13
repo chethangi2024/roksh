@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Heart, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import './Navbar.css';
 
-export default function Navbar({ onOpenDonate }) {
+export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
@@ -75,6 +75,9 @@ export default function Navbar({ onOpenDonate }) {
           <NavLink to="/adopt" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Adopt
           </NavLink>
+          <NavLink to="/events" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            Events
+          </NavLink>
           <NavLink to="/get-involved" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Get Involved
           </NavLink>
@@ -85,16 +88,15 @@ export default function Navbar({ onOpenDonate }) {
 
         {/* Action Controls */}
         <div className="header-actions">
-          <button 
-            type="button" 
-            onClick={onOpenDonate}
+          <Link
+            to="/donate"
             className="btn btn-primary donate-cta-btn"
             id="header-donate-btn"
-            aria-label="Open donation options"
+            aria-label="Go to Donate page"
           >
             <Heart size={14} fill="currentColor" strokeWidth={0} />
             <span>Donate</span>
-          </button>
+          </Link>
 
           <button 
             type="button" 
@@ -143,6 +145,9 @@ export default function Navbar({ onOpenDonate }) {
             <NavLink to="/adopt" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
               Adopt a Dog
             </NavLink>
+            <NavLink to="/events" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
+              Events
+            </NavLink>
             <NavLink to="/get-involved" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
               Get Involved & Volunteer
             </NavLink>
@@ -155,14 +160,14 @@ export default function Navbar({ onOpenDonate }) {
           </nav>
 
           <div className="mobile-drawer-footer">
-            <button 
-              type="button" 
-              onClick={() => { setIsMobileMenuOpen(false); onOpenDonate(); }}
+            <Link
+              to="/donate"
+              onClick={() => setIsMobileMenuOpen(false)}
               className="btn btn-primary btn-lg w-full"
             >
               <Heart size={18} fill="currentColor" strokeWidth={0} />
               <span>Donate via Instant UPI</span>
-            </button>
+            </Link>
             <p className="mobile-trust-note">
               <ShieldCheck size={14} color="#15803D" />
               100% Genuine Rescues • IDFC First Bank: roksh@idfcbank

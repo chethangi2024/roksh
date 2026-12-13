@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Utensils, CheckCircle2 } from 'lucide-react';
 import './FeedingCard.css';
 
-export default function FeedingCard({ drive, onSponsor }) {
+export default function FeedingCard({ drive }) {
   return (
     <article className="feeding-card card-hover">
       <div className="feeding-card-media">
@@ -50,14 +51,13 @@ export default function FeedingCard({ drive, onSponsor }) {
         )}
 
         <div className="feeding-card-footer">
-          <button 
-            type="button" 
-            onClick={() => onSponsor && onSponsor(drive)}
+          <Link
+            to="/donate"
             className="btn btn-primary btn-sm w-full"
           >
             <Utensils size={14} />
             <span>Sponsor Next Feeding Drive</span>
-          </button>
+          </Link>
         </div>
       </div>
     </article>

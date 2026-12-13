@@ -5,7 +5,7 @@ import ImageComparisonSlider from '../components/ImageComparisonSlider';
 import rescuesData from '../data/rescues.json';
 import './RescueDetailPage.css';
 
-export default function RescueDetailPage({ onOpenDonate }) {
+export default function RescueDetailPage() {
   const { id } = useParams();
   const rescue = rescuesData.find((r) => r.id === id);
 
@@ -167,14 +167,13 @@ export default function RescueDetailPage({ onOpenDonate }) {
                   <span><strong>Urgent Need:</strong> {rescue.urgentNeed}</span>
                 </div>
               )}
-              <button 
-                type="button" 
-                onClick={() => onOpenDonate(5000)}
+              <Link
+                to="/donate"
                 className="btn btn-primary btn-lg w-full"
               >
                 <Heart size={16} fill="currentColor" strokeWidth={0} />
                 <span>Support {displayName}'s Care</span>
-              </button>
+              </Link>
             </div>
           </aside>
         </div>

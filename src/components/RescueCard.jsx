@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight, Heart } from 'lucide-react';
 import './RescueCard.css';
 
-export default function RescueCard({ rescue, onSupport }) {
+export default function RescueCard({ rescue }) {
   const isRecovered = rescue.statusCode === 'recovered';
   const displayName = rescue.animalName || rescue.name || 'Rescued Friend';
   const displayBreed = rescue.species || rescue.breed || 'Indie';
@@ -46,15 +46,14 @@ export default function RescueCard({ rescue, onSupport }) {
             <span>Read Full Journey</span>
             <ArrowRight size={15} />
           </Link>
-          <button 
-            type="button" 
-            onClick={() => onSupport && onSupport(rescue)}
+          <Link
+            to="/donate"
             className="btn btn-secondary btn-sm btn-support-card"
             title={`Support ${displayName}`}
           >
             <Heart size={14} color="#BE123C" />
             <span>Support</span>
-          </button>
+          </Link>
         </div>
       </div>
     </article>

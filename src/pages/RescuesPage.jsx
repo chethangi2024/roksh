@@ -4,7 +4,7 @@ import RescueCard from '../components/RescueCard';
 import rescuesData from '../data/rescues.json';
 import './RescuesPage.css';
 
-export default function RescuesPage({ onOpenDonate }) {
+export default function RescuesPage() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -97,7 +97,6 @@ export default function RescuesPage({ onOpenDonate }) {
                 <RescueCard
                   key={rescue.id}
                   rescue={rescue}
-                  onSupport={(r) => onOpenDonate(5000)}
                 />
               ))}
             </div>
