@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Do not rewrite index.html itself
+  RewriteRule ^index\.html$ - [L]
+
+  # Serve existing static files and directories directly (assets, CSS, JS, images, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback all client-side routes to index.html so React Router handles them
+  # (including /feeding redirect and the custom 404 page for unknown routes)
+  RewriteRule . /index.html [L]
+</IfModule>
