@@ -137,6 +137,128 @@
   border-radius: 2px;
 }
 
+/* Events Live Announcement Styling (Desktop & Mobile) */
+.nav-link-events,
+.mobile-nav-link-events {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: rgba(245, 166, 35, 0.12);
+  border: 1px solid rgba(245, 166, 35, 0.4);
+  border-radius: var(--radius-sm);
+  color: #18191B;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.nav-link-events {
+  padding: 6px 10px;
+  line-height: 1.25;
+}
+
+.mobile-nav-link.mobile-nav-link-events {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 4px 0;
+  border-bottom-color: rgba(245, 166, 35, 0.4);
+}
+
+.events-link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.events-live-dot {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #F5A623;
+  box-shadow:
+    0 0 0 2.5px rgba(245, 166, 35, 0.24),
+    0 0 8px rgba(245, 166, 35, 0.55);
+  flex-shrink: 0;
+  transition: box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nav-link-events::before,
+.mobile-nav-link-events::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(250, 248, 245, 0) 0%,
+    rgba(250, 248, 245, 0.65) 50%,
+    rgba(250, 248, 245, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: eventsShineSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes eventsShineSweep {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  88% {
+    transform: translateX(280%) skewX(-18deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(280%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.nav-link-events:hover,
+.mobile-nav-link-events:hover {
+  background-color: rgba(245, 166, 35, 0.2);
+  border-color: #C67704;
+  color: #18191B;
+  box-shadow: 0 2px 10px -2px rgba(245, 166, 35, 0.35);
+}
+
+.nav-link-events:hover .events-live-dot,
+.mobile-nav-link-events:hover .events-live-dot {
+  box-shadow:
+    0 0 0 3.5px rgba(245, 166, 35, 0.3),
+    0 0 10px rgba(245, 166, 35, 0.75);
+}
+
+.nav-link-events.active,
+.mobile-nav-link-events.active {
+  background-color: rgba(245, 166, 35, 0.22);
+  border-color: #C67704;
+  color: #18191B;
+}
+
+.nav-link-events.active::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link-events::before,
+  .mobile-nav-link-events::before {
+    animation: none;
+    display: none;
+  }
+}
+
 /* 3. Action Controls (Fixed Right) */
 .header-actions {
   display: flex;

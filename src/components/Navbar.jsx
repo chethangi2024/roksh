@@ -75,8 +75,12 @@ export default function Navbar() {
           <NavLink to="/adopt" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Adopt
           </NavLink>
-          <NavLink to="/events" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Events
+          <NavLink
+            to="/events"
+            className={({ isActive }) => `nav-link nav-link-events ${isActive ? 'active' : ''}`}
+          >
+            <span className="events-live-dot" aria-hidden="true" />
+            <span className="events-link-label">Events</span>
           </NavLink>
           <NavLink to="/get-involved" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Get Involved
@@ -145,8 +149,13 @@ export default function Navbar() {
             <NavLink to="/adopt" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
               Adopt a Dog
             </NavLink>
-            <NavLink to="/events" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
-              Events
+            <NavLink
+              to="/events"
+              className={({ isActive }) => `mobile-nav-link mobile-nav-link-events ${isActive ? 'active' : ''}`}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="events-live-dot" aria-hidden="true" />
+              <span className="events-link-label">Events</span>
             </NavLink>
             <NavLink to="/get-involved" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
               Get Involved & Volunteer
