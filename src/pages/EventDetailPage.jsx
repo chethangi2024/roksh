@@ -234,11 +234,13 @@ export default function EventDetailPage() {
             </div>
 
             <div className="paw-awards-photo">
-              <div className="paw-rounded-frame">
+              <div className="paw-awards-photo-frame">
                 <img
                   src={event.images.awards}
                   alt={event.images.awardsAlt}
-                  className="paw-feature-img"
+                  className="paw-awards-img"
+                  width="1000"
+                  height="1503"
                   loading="lazy"
                   decoding="async"
                 />
