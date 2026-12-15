@@ -26,7 +26,7 @@ export const EVENTS = [
   {
     id: 'pawspalooza-2027',
     slug: 'pawspalooza-2027',
-    title: 'Pawspalooza 2027',
+    title: 'Pawpalooza 2027',
     tagline: 'A Celebration of Dogs, People & Community',
     isoDate: '2027-01-10',
     displayDate: 'Sunday, 10 January 2027',
