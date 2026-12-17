@@ -5,6 +5,7 @@ import DistressBanner from './components/DistressBanner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MetaPixelTracker from './components/MetaPixelTracker';
+import GtmTracker from './components/GtmTracker';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -52,6 +53,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <GtmTracker />
       </div>
     </ToastProvider>
   );
