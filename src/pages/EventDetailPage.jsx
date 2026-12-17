@@ -20,6 +20,7 @@ import {
   Users,
 } from 'lucide-react';
 import { getEventBySlug, getEventStatus } from '../data/events';
+import { buildTrackedRegistrationUrl } from '../utils/utm';
 import NotFoundPage from './NotFoundPage';
 import './EventDetailPage.css';
 
@@ -44,6 +45,7 @@ export default function EventDetailPage() {
 
   const status = getEventStatus(event);
   const isUpcoming = status === 'upcoming';
+  const trackedRegistrationUrl = buildTrackedRegistrationUrl(event.registrationUrl);
 
   return (
     <article className="paw-page">
@@ -100,7 +102,7 @@ export default function EventDetailPage() {
             <div className="paw-hero-actions">
               {isUpcoming && (
                 <a
-                  href={event.registrationUrl}
+                  href={trackedRegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary btn-lg"
@@ -270,7 +272,7 @@ export default function EventDetailPage() {
                 </div>
                 {isUpcoming && (
                   <a
-                    href={event.registrationUrl}
+                    href={trackedRegistrationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-lg w-full"
@@ -289,7 +291,7 @@ export default function EventDetailPage() {
                 </div>
                 {isUpcoming && (
                   <a
-                    href={event.registrationUrl}
+                    href={trackedRegistrationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-secondary btn-lg w-full"
@@ -362,7 +364,7 @@ export default function EventDetailPage() {
             {isUpcoming && (
               <div className="paw-safety-action">
                 <a
-                  href={event.registrationUrl}
+                  href={trackedRegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary btn-lg"
@@ -390,7 +392,7 @@ export default function EventDetailPage() {
           <div className="paw-closing-actions">
             {isUpcoming && (
               <a
-                href={event.registrationUrl}
+                href={trackedRegistrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary btn-lg"

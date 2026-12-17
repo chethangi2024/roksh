@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MetaPixelTracker from './components/MetaPixelTracker';
 import GtmTracker from './components/GtmTracker';
+import UtmTracker from './components/UtmTracker';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -29,6 +30,7 @@ export default function App() {
     <ToastProvider>
       <div className="app-shell">
         <MetaPixelTracker />
+        <UtmTracker />
         <DistressBanner />
         <Navbar />
 

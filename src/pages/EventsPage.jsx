@@ -2,10 +2,12 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, ArrowRight, ExternalLink, Archive } from 'lucide-react';
 import { getGroupedEvents } from '../data/events';
+import { buildTrackedRegistrationUrl } from '../utils/utm';
 import './EventsPage.css';
 
 function EventArchiveCard({ event, status }) {
   const isUpcoming = status === 'upcoming';
+  const trackedRegistrationUrl = buildTrackedRegistrationUrl(event.registrationUrl);
 
   return (
     <article className="event-archive-card">
@@ -62,7 +64,7 @@ function EventArchiveCard({ event, status }) {
 
           {isUpcoming && event.registrationUrl && (
             <a
-              href={event.registrationUrl}
+              href={trackedRegistrationUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary btn-sm"
